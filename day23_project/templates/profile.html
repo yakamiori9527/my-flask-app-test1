@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ user }} 的主页</title>
+    <!-- 简单的 CSS 美化，让网页不那么丑 -->
+    <style>
+        body { font-family: sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; }
+        h1 { color: #2c3e50; }
+        .tag { background: #3498db; color: white; padding: 5px 10px; border-radius: 5px; margin-right: 5px; }
+        .footer { margin-top: 50px; color: gray; font-size: 0.8em; }
+    </style>
+</head>
+<body>
+
+    <h1>👋 欢迎来到 {{ user }} 的空间</h1>
+    <p>今天是：{{ date }}</p>
+
+    <hr>
+
+    <h3>我的技能树：</h3>
+    <div>
+        <!-- 重点：Jinja2 的 For 循环 -->
+        {% for skill in skills %}
+            <span class="tag">{{ skill }}</span>
+        {% endfor %}
+    </div>
+
+    <hr>
+
+    <h3>关于我：</h3>
+    <!-- 重点：Jinja2 的 If 判断 -->
+    {% if is_admin %}
+        <p style="color: red;">⚠️ 警告：我是管理员，我可以封你的号。</p>
+    {% else %}
+        <p>我只是一个普通的 Python 学习者。</p>
+    {% endif %}
+
+    <div class="footer">
+        Powered by Flask & Jinja2
+    </div>
+
+</body>
+</html>

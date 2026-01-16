@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>树洞留言板 Pro</title>
+    <!-- 1. 引入 Bootstrap (这行代码是灵魂) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<!-- 给背景加个浅灰色 -->
+<body class="bg-light">
+    <img src="{{ url_for('static', filename='bg.jpg') }}" class="img-fluid">
+
+    <!-- Navbar 导航栏 -->
+    <nav class="navbar navbar-dark bg-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="#">🌳 树洞留言板</a>
+        </div>
+    </nav>
+
+    <!-- 主容器：控制宽度居中 -->
+    <div class="container" style="max-width: 800px;">
+
+        <!-- 这是一个“卡片”组件 -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h5 class="card-title">发布新留言</h5>
+                
+                <!-- 表单区 -->
+                <form method="POST">
+                    <div class="mb-3">
+                        <!-- form-control 让输入框变得非常漂亮 -->
+                        <input type="text" class="form-control" name="nickname" placeholder="你的酷炫网名" required>
+                    </div>
+                    <div class="mb-3">
+                        <textarea class="form-control" name="content" rows="3" placeholder="写下你的故事..." required></textarea>
+                    </div>
+                    <!-- btn btn-success 是绿色的按钮 -->
+                    <button type="submit" class="btn btn-success w-100">🚀 biu~ 发射</button>
+                </form>
+            </div>
+        </div>
+
+        <hr>
+
+        <h4 class="mb-3">最新动态</h4>
+
+        <!-- 留言列表区 -->
+        <div class="row">
+            {% for msg in messages %}
+                <div class="col-12 mb-3">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <!-- badge 是那个蓝色的小徽章 -->
+                            <h6 class="card-subtitle mb-2 text-muted">
+                                <span class="badge bg-primary">#{{ msg.id }}</span> 
+                                @{{ msg.nickname }}
+                            </h6>
+                            <p class="card-text fs-5">{{ msg.content }}</p>
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <div class="alert alert-warning" role="alert">
+                    还没有人说话，世界好安静...
+                </div>
+            {% endfor %}
+        </div>
+
+    </div>
+
+</body>
+</html>

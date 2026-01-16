@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>树洞留言板</title>
+    <style>
+        body { max-width: 600px; margin: 20px auto; font-family: sans-serif; }
+        .msg-box { border: 1px solid #ddd; padding: 10px; margin-bottom: 10px; border-radius: 5px; }
+        .name { font-weight: bold; color: #3498db; }
+        input, textarea { width: 100%; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <h1>🌳 树洞留言板</h1>
+    
+    <!-- 提交表单 -->
+    <div style="background: #f9f9f9; padding: 15px;">
+        <form method="POST">
+            <input type="text" name="nickname" placeholder="你的名字" required>
+            <textarea name="content" placeholder="说点什么..." rows="3" required></textarea>
+            <button type="submit">发布留言</button>
+        </form>
+    </div>
+
+    <hr>
+
+    <h3>最新留言：</h3>
+    <!-- 循环显示数据库里的内容 -->
+    {% for msg in messages %}
+        <div class="msg-box">
+            <span class="name">{{ msg.nickname }}:</span>
+            <span>{{ msg.content }}</span>
+        </div>
+    {% else %}
+        <p>还没有人留言，快来抢沙发！</p>
+    {% endfor %}
+
+</body>
+</html>
